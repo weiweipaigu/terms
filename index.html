@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-ww-theme-page>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,238 +17,97 @@
 <meta property="og:url" content="https://terms.weiweipaigu.com/">
 
 <style>
-:root{
-  --bg:#f7f5ef;
-  --card:#ffffff;
-  --text:#2f3a33;
-  --muted:#66756b;
-  --line:#dfe6df;
-  --accent:#5d7a67;
-  --accent-soft:#e8efe8;
-  --warn:#8a6a1f;
-  --warn-soft:#fff5d9;
-  --danger:#995252;
-  --danger-soft:#f9eaea;
-  --max:920px;
-}
+/* Legal reading layout; brand tokens and navigation are provided by Home's shared v1. */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-padding-top:96px}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  line-height:1.85;
+  margin:0;background:var(--ww-bg,#f3f6f5);color:var(--ww-text,#18332d);
+  font-family:var(--ww-font,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif);
+  font-size:16px;line-height:1.85;
 }
 a{color:inherit;text-decoration:none}
-.wrap{width:min(92%,1080px);margin:0 auto}
-
-header{
-  background:rgba(247,245,239,.95);
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:20;
-  backdrop-filter:blur(8px);
-}
-.nav{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  padding:14px 0;
-}
-.brand{
-  font-weight:800;
-  color:var(--text);
-  white-space:nowrap;
-}
-.menu{
-  display:flex;
-  gap:18px;
-  align-items:center;
-  flex-wrap:nowrap;
-  white-space:nowrap;
-  color:var(--muted);
-  font-size:.95rem;
-}
-.menu a:hover{color:var(--accent)}
-
-main{
-  width:min(92%,var(--max));
-  margin:0 auto;
-  padding:42px 0 56px;
-}
-.hero{
-  background:linear-gradient(135deg,#e8efe8,#fbfaf6);
-  border:1px solid var(--line);
-  border-radius:26px;
-  padding:30px;
-  margin-bottom:22px;
-}
-.hero h1{
-  margin:0 0 8px;
-  font-size:clamp(1.8rem,5vw,2.35rem);
-  line-height:1.3;
-}
-.hero p{margin:0;color:var(--muted)}
-
-.summary{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:20px;
-}
-.summary-item{
-  background:rgba(255,255,255,.72);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:12px 14px;
-  font-size:.92rem;
-}
-.summary-item strong{
-  display:block;
-  color:var(--accent);
-  margin-bottom:2px;
-}
-
+a:focus-visible,select:focus-visible{outline:2px solid var(--ww-focus,#96602d);outline-offset:3px}
+/* Minimal readable fallback if the shared CSS is unavailable. */
+.ww-header{background:#183d36;color:white}
+.ww-header-inner,.ww-footer-inner{margin-inline:auto;width:min(calc(100% - 32px),1200px)}
+.ww-header-inner{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0}
+.ww-brand{display:flex;align-items:center;gap:8px;color:white;font-weight:700}
+.ww-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%}
+.ww-nav,.ww-footer-links{display:flex;flex-wrap:wrap;gap:12px}
+.ww-nav a{display:inline-flex;flex-direction:column;align-items:center;color:white}
+.ww-nav small{font-size:.64rem}
+.ww-theme-control select{font:inherit}
+main{width:min(calc(100% - 64px),880px);margin:0 auto;padding:28px 0 48px;overflow-wrap:anywhere}
+.hero{background:#124d40;color:#fff;padding:clamp(24px,4vw,40px);margin:0 0 24px;border:0}
+[data-ww-theme="night"] .hero{background:#152e49}
+.hero h1{margin:0 0 4px;font-size:clamp(2rem,4vw,2.8rem);line-height:1.25;letter-spacing:-.04em;font-weight:750}
+.hero p{color:#d9eee3;margin:0;font-size:.95rem;letter-spacing:.08em}
+[data-ww-theme="night"] .hero p{color:#d4e7f0}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:24px}
+.summary-item{border-top:1px solid #ffffff45;padding:12px 0 2px;color:#f4fffa;font-size:.94rem;line-height:1.65}
+.summary-item strong{display:block;color:#ffd478;margin-bottom:3px;font-size:1rem}
 .card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:26px 28px;
-  margin:16px 0;
-  box-shadow:0 8px 24px rgba(47,58,51,.035);
+  background:var(--ww-card,#fff);border:0;border-top:1px solid var(--ww-line,#d2ded9);
+  padding:26px clamp(20px,4vw,36px);margin:0;
 }
-h2{
-  font-size:1.27rem;
-  line-height:1.4;
-  margin:0 0 12px;
-}
-h3{
-  font-size:1.03rem;
-  margin:22px 0 7px;
-}
+.hero+.card{border-top:0}
+.card:last-child{border-bottom:1px solid var(--ww-line,#d2ded9)}
+h2{font-size:1.35rem;line-height:1.4;margin:0 0 14px;font-weight:750;letter-spacing:-.025em}
+h3{font-size:1.06rem;margin:22px 0 7px;color:var(--ww-accent,#17666b)}
 p{margin:0 0 12px}
-ul{
-  margin:8px 0 12px;
-  padding-left:1.45rem;
-}
+p:last-child{margin-bottom:0}
+ul{margin:8px 0 12px;padding-left:1.5rem}
 li{margin:5px 0}
-.small{font-size:.91rem;color:var(--muted)}
-
-.notice{
-  border-radius:14px;
-  padding:13px 15px;
-  margin:12px 0;
-  border:1px solid var(--line);
-  background:#fbfbf8;
+.small{font-size:.91rem;color:var(--ww-muted,#47625c)}
+.notice,.lookup-box,.service,.flow-row{
+  background:var(--ww-surface,#e8efec);color:var(--ww-text,#18332d);
+  border:1px solid var(--ww-line,#d2ded9);border-radius:5px;padding:13px 15px;
 }
-.notice.accent{
-  background:var(--accent-soft);
-  color:var(--accent);
-}
-.notice.warn{
-  background:var(--warn-soft);
-  border-color:#ead9ad;
-  color:var(--warn);
-}
-.notice.danger{
-  background:var(--danger-soft);
-  border-color:#eccccc;
-  color:var(--danger);
-}
-
-.flow{
-  display:grid;
-  gap:9px;
-  margin:14px 0;
-}
-.flow-row{
-  display:grid;
-  grid-template-columns:120px 1fr;
-  gap:14px;
-  padding:12px 14px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fbfbf8;
-}
-.flow-status{
-  font-weight:800;
-  color:var(--accent);
-}
-.flow-text{color:var(--muted)}
-
-.contact{
-  background:linear-gradient(135deg,#eef4ee,#fff);
-}
-.contact a,
-.inline-link{
-  color:var(--accent);
-  font-weight:700;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-
-footer{
-  width:min(92%,var(--max));
-  margin:0 auto;
-  padding:0 0 38px;
-  color:var(--muted);
-  font-size:.9rem;
-}
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.footer-links{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.footer-links a{
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-
-@media(max-width:700px){
-  .nav{display:block;padding:10px 0 8px}
-  .brand{display:block;font-size:.96rem;margin-bottom:6px}
-  .menu{
-    width:100%;
-    gap:18px;
-    overflow-x:auto;
-    padding-bottom:2px;
-    font-size:.88rem;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  .menu::-webkit-scrollbar{display:none}
-  main{padding-top:28px}
-  .hero,.card{padding:21px 19px}
-  .summary{grid-template-columns:1fr}
+.notice{margin:12px 0;border-left:3px solid var(--ww-accent,#17666b)}
+.notice.accent{background:var(--ww-soft,#e4efeb);color:var(--ww-accent,#17666b)}
+.notice.warn{background:#f4e5d7;border-color:#c4773d;color:#74471e}
+.notice.danger{background:#f8e5e2;border-color:#c27670;color:#8a3530}
+[data-ww-theme="night"] .notice.warn{background:#513b23;border-color:#c4773d;color:#ffddb2}
+[data-ww-theme="night"] .notice.danger{background:#543331;border-color:#c27670;color:#ffd6d3}
+.lookup-box{margin-top:12px}
+.lookup-box ul{margin-bottom:0}
+.service-list,.flow{display:grid;gap:10px;margin:12px 0}
+.service strong,.flow-status{color:var(--ww-accent,#17666b)}
+.flow-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px}
+.flow-status{font-weight:750}
+.flow-text{color:var(--ww-muted,#47625c)}
+.contact{border-left:3px solid var(--ww-accent,#17666b)}
+.contact a,.inline-link{color:var(--ww-accent,#17666b);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ww-footer .legal-footer-navigation{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+@media(max-width:640px){
+  html{scroll-padding-top:120px}
+  main{width:calc(100% - 32px);padding:16px 0 32px}
+  .hero{padding:22px 18px;margin-bottom:16px}
+  .summary{grid-template-columns:1fr;gap:8px;margin-top:16px}
+  .summary-item{padding:8px 0 0}
+  .card{padding:20px 18px}
   .flow-row{grid-template-columns:1fr;gap:3px}
-  .footer-inner{display:grid}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-  <link rel="stylesheet" href="https://www.weiweipaigu.com/shared/navbar.css" />
-  <script src="https://www.weiweipaigu.com/shared/navbar.js" defer></script>
+  <link rel="icon" type="image/png" href="https://www.weiweipaigu.com/assets/07_Logo/favicon.png">
+  <link rel="stylesheet" href="https://www.weiweipaigu.com/shared/brand-v1.css">
+  <script src="https://www.weiweipaigu.com/shared/brand-v1.js" defer></script>
 </head>
 
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="https://www.weiweipaigu.com">瑋瑋老師的撒野記事錄</a>
-    <nav class="menu" aria-label="主選單" data-shared-navbar>
-      <a href="https://www.weiweipaigu.com">Home</a>
-      <a href="https://explore.weiweipaigu.com/">Explore</a>
-      <a href="https://calendar.weiweipaigu.com">Calendar</a>
-      <a href="https://shopping.weiweipaigu.com">Shopping</a>
-      <a href="https://about.weiweipaigu.com">About</a>
-    </nav>
-  </div>
+<header class="ww-header" data-ww-page="terms">
+<div class="ww-header-inner">
+<a class="ww-brand" href="https://www.weiweipaigu.com/"><img src="https://www.weiweipaigu.com/assets/07_Logo/logo.webp" alt="" width="38" height="38"><span>瑋瑋老師的撒野記事錄</span></a>
+<nav class="ww-nav" aria-label="主選單">
+<a data-ww-link="home" href="https://www.weiweipaigu.com/"><span>首頁</span><small>HOME</small></a>
+<a data-ww-link="explore" href="https://explore.weiweipaigu.com/"><span>找活動</span><small>EXPLORE</small></a>
+<a data-ww-link="calendar" href="https://calendar.weiweipaigu.com/"><span>找日子</span><small>CALENDAR</small></a>
+<a data-ww-link="shopping" href="https://shopping.weiweipaigu.com/"><span>撒野好物</span><small>SHOPPING</small></a>
+<a data-ww-link="about" href="https://about.weiweipaigu.com/"><span>瑋瑋老師</span><small>ABOUT</small></a>
+</nav>
+<label class="ww-theme-control"><select data-ww-theme-control aria-label="日夜模式" disabled><option value="auto">日夜自動</option><option value="day">日間</option><option value="night">夜間</option></select></label>
+</div>
 </header>
 
 <main>
@@ -550,12 +409,15 @@ footer{
   </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div>© 2026 瑋瑋老師的撒野記事錄 · Terms</div>
-    <div class="footer-links">
-      <a href="https://www.weiweipaigu.com">回首頁</a>
-      <a href="https://privacy.weiweipaigu.com">隱私權政策</a>
+<footer class="ww-footer" data-ww-page="terms">
+  <div class="ww-footer-inner">
+    <span>© 2026 瑋瑋老師的撒野記事錄 · Terms</span>
+    <div class="legal-footer-navigation">
+      <a href="https://www.weiweipaigu.com/">回首頁</a>
+      <nav class="ww-footer-links" data-ww-footer-links aria-label="頁尾連結">
+        <a href="https://privacy.weiweipaigu.com/">隱私權政策</a>
+        <a href="https://terms.weiweipaigu.com/" aria-current="page">服務條款</a>
+      </nav>
     </div>
   </div>
 </footer>
